@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { Document } from 'mongoose';
+import { Document,Types } from 'mongoose';
 
 @Schema({ timestamps: true })
 export class Lead extends Document {
@@ -7,7 +7,8 @@ export class Lead extends Document {
   phone: string;
 
   @Prop({ default: 'pending' })
-  status: string;  
+  status: string;
+
 }
 
 export const LeadSchema = SchemaFactory.createForClass(Lead);
